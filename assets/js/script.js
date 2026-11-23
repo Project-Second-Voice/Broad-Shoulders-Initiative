@@ -52,6 +52,9 @@ function makeArchiveCard(story) {
   const imageClass = story.imageClass ? ` ${story.imageClass}` : "";
   const imageWidth = story.imageWidth || 1024;
   const imageHeight = story.imageHeight || 715;
+  const imageCredit = story.imageCredit
+    ? `<small><a class="image-credit" href="${escapeHtml(story.url)}#photo-credit">${escapeHtml(story.imageCredit)}</a></small>`
+    : "";
   return `
     <article class="blog-entry" id="${escapeHtml(story.slug)}" data-story-card data-category="${escapeHtml(story.category)}" data-tags="${escapeHtml((story.tags || []).join("|"))}">
       <img class="${escapeHtml(imageClass.trim())}" src="${escapeHtml(story.image)}" alt="${escapeHtml(story.imageAlt)}" width="${imageWidth}" height="${imageHeight}" loading="lazy" decoding="async" />
@@ -61,6 +64,7 @@ function makeArchiveCard(story) {
         <p class="story-meta"><span>${escapeHtml(story.date)}</span><span>${escapeHtml(story.readTime)}</span><span>${escapeHtml(story.author)}</span></p>
         <div class="story-tags" aria-label="Story categories">${makeTags(story.tags)}</div>
         <p>${escapeHtml(story.excerpt)}</p>
+        ${imageCredit}
         <a class="button secondary read-more" href="${escapeHtml(story.url)}">Read More</a>
       </div>
     </article>

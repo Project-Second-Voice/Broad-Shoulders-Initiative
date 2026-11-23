@@ -4,6 +4,25 @@
 // Both archives use the same card and filter system.
 window.BSI_STORIES = [
   {
+    title: "Jesse Lingard: The Battle Behind the Smile",
+    slug: "jesse-lingard-the-battle-behind-the-smile",
+    url: "stories-beyond-the-game/jesse-lingard-the-battle-behind-the-smile/",
+    collection: "beyond-the-game",
+    section: "Stories Beyond the Game",
+    category: "Football",
+    tags: ["Football", "Mental Health", "Injury", "Depression", "Pressure", "Recovery", "England"],
+    athlete: "Jesse Lingard",
+    author: "Jonathan Wang",
+    date: "11/22/26",
+    readTime: "6 min read",
+    excerpt: "Jesse Lingard faced injuries, depression, and public scrutiny during his Manchester United career. He leaned on his family and opened up about his mental health.",
+    image: "assets/images/jesse-lingard-the-battle-behind-the-smile-768.jpg",
+    imageAlt: "Jesse Lingard wearing a navy England training top at the 2018 FIFA World Cup.",
+    imageWidth: 768,
+    imageHeight: 512,
+    imageCredit: "Photo by Kirill Venediktov · CC BY-SA 3.0",
+  },
+  {
     title: "Dele Alli: The Pain Behind the Smile",
     slug: "dele-alli-the-pain-behind-the-smile",
     url: "stories-beyond-the-game/dele-alli-the-pain-behind-the-smile/",
