@@ -271,6 +271,45 @@ function initLeadershipCarousel() {
   });
 }
 
+function initTikTokCoverPreview() {
+  const preview = document.querySelector("[data-tiktok-cover-preview]");
+  if (!preview) return;
+
+  const strip = preview.querySelector(".tiktok-cover-strip");
+  const covers = [...strip.querySelectorAll("img")];
+  const controls = preview.querySelector("[data-tiktok-cover-controls]");
+  const count = controls.querySelector("[data-tiktok-cover-count]");
+  const status = controls.querySelector("[data-tiktok-cover-status]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let activeIndex = 0;
+
+  function updateCount() {
+    count.textContent = `${activeIndex + 1} / ${covers.length}`;
+  }
+
+  strip.addEventListener("scroll", () => {
+    const index = Math.max(0, Math.min(covers.length - 1, Math.round(strip.scrollLeft / strip.clientWidth)));
+    if (index === activeIndex) return;
+    activeIndex = index;
+    updateCount();
+    status.textContent = `Cover ${index + 1} of ${covers.length}. ${covers[index].alt}`;
+  }, { passive: true });
+
+  controls.querySelectorAll("[data-tiktok-cover-step]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const next = activeIndex + Number(button.dataset.tiktokCoverStep);
+      const index = (next + covers.length) % covers.length;
+      strip.scrollTo({
+        left: index * strip.clientWidth,
+        behavior: reducedMotion.matches || next !== index ? "auto" : "smooth",
+      });
+    });
+  });
+
+  updateCount();
+  controls.hidden = false;
+}
+
 function initCountUp() {
   const numbers = [...document.querySelectorAll("[data-count-target]")];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -310,4 +349,5 @@ initReadingProgress();
 initStoryFadeUps();
 initStoryShare();
 initLeadershipCarousel();
+initTikTokCoverPreview();
 initCountUp();
