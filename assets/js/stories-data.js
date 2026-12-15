@@ -4,6 +4,24 @@
 // Both archives use the same card and filter system.
 window.BSI_STORIES = [
   {
+    title: "Thierry Henry: What He Learned to Hide",
+    slug: "thierry-henry-what-he-learned-to-hide",
+    url: "stories-beyond-the-game/thierry-henry-what-he-learned-to-hide/",
+    collection: "beyond-the-game",
+    section: "Stories Beyond the Game",
+    category: "Football",
+    tags: ["Football", "Mental Health", "Depression", "Pressure", "Family", "Identity", "Resilience", "France"],
+    athlete: "Thierry Henry",
+    author: "Jonathan Wang",
+    date: "12/14/26",
+    readTime: "4 min read",
+    excerpt: "Thierry Henry reflects on childhood pressure, the depression he believes he experienced while playing, and what he learned about vulnerability after retiring.",
+    image: "assets/images/thierry-henry-what-he-learned-to-hide-768.jpg",
+    imageAlt: "Thierry Henry looks over his shoulder in Arsenal’s number 14 shirt in a black-and-white photograph.",
+    imageWidth: 768,
+    imageHeight: 540,
+  },
+  {
     title: "Jesse Lingard: The Battle Behind the Smile",
     slug: "jesse-lingard-the-battle-behind-the-smile",
     url: "stories-beyond-the-game/jesse-lingard-the-battle-behind-the-smile/",
